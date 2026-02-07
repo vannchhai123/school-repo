@@ -1,0 +1,5 @@
+Database
+Having filters groups (use with aggregation function)
+Where filters rows
+
+EXISTS accept all data (always return true)

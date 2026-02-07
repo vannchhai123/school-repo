@@ -1,0 +1,24 @@
+name: Build and Push Image
+
+on: push
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: taskflow-api-repo
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build image
+        run: |
+          docker build -t ghcr.io/taskflow-api-repo/general-affair-api .
+
+      - name: Push image
+        run: |
+          docker push ghcr.io/taskflow-api-repo/general-affair-api

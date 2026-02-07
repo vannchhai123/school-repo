@@ -1,0 +1,11 @@
+services:
+  student_service:
+    image: student_service
+    build: 
+      context: .
+      dockerfile: ./Dockerfile
+    environment:
+      JAVA_OPTS: -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=5005,quiet=y
+    ports:
+      - "5050:5050"
+      - "5055:5055"
